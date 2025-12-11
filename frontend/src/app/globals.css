@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solar Design System - Base Styles */
+@layer base {
+  :root {
+    --color-solar-primary: 33 150 243; /* #2196f3 */
+    --color-solar-secondary: 25 118 210; /* #1976d2 */
+    --color-accent: 255 193 7; /* #ffc107 */
+    
+    --background: 255 255 255;
+    --foreground: 33 33 33;
+    
+    --card: 255 255 255;
+    --card-foreground: 33 33 33;
+    
+    --border: 224 224 224;
+    --input: 245 245 245;
+    
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-solar-400 ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Button base styles */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar-400 focus-visible:ring-offset-2;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-solar-500 text-white hover:bg-solar-600 active:bg-solar-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 active:bg-gray-100;
+  }
+
+  .btn-ghost {
+    @apply btn text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 p-6;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm;
+    @apply placeholder:text-gray-400;
+    @apply focus:border-solar-400 focus:ring-2 focus:ring-solar-100;
+    @apply disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-50;
+  }
+
+  /* Upload zone */
+  .upload-zone {
+    @apply border-2 border-dashed border-gray-300 rounded-xl p-8;
+    @apply flex flex-col items-center justify-center;
+    @apply hover:border-solar-400 hover:bg-solar-50 transition-colors cursor-pointer;
+  }
+
+  .upload-zone.dragover {
+    @apply border-solar-500 bg-solar-50;
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-solar-500 to-solar-700 bg-clip-text text-transparent;
+  }
+
+  /* Smooth scrolling */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation delay utilities */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
